@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown - Our next meeting</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.22), transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    }
+
+    .contenedor {
+      text-align: center;
+      max-width: 680px;
+      width: 100%;
+      padding: 40px 28px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .etiqueta {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(165, 180, 252, 0.25);
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 32px;
+      letter-spacing: -0.02em;
+    }
+
+    .reloj {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tarjeta {
+      padding: 24px 12px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-3px);
+      border-color: rgba(165, 180, 252, 0.4);
+    }
+
+    .numero {
+      display: block;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .texto {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+    }
+
+    .mensaje-final {
+      margin-top: 24px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f9a8d4;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .reloj {
+        gap: 10px;
+      }
+      .tarjeta {
+        padding: 18px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <span class="etiqueta">29th of January of 2027 · 17:05 (UTC +1:00)</span>
+    <h1>So close...almost there my love</h1>
+
+    <section class="reloj" id="reloj">
+      <div class="tarjeta">
+        <span class="numero" id="dias">00</span>
+        <span class="texto">Days</span>
+      </div>
+      <div class="tarjeta">
+        <span class="numero" id="horas">00</span>
+        <span class="texto">Hours</span>
+      </div>
+      <div class="tarjeta">
+        <span class="numero" id="minutos">00</span>
+        <span class="texto">Minutes</span>
+      </div>
+    </section>
+
+    <p class="mensaje-final" id="mensaje-final"></p>
+  </main>
+
+  <script>
+    const fechaObjetivo = new Date("2027-01-29T17:05:00+01:00").getTime();
+
+    const elDias = document.getElementById("dias");
+    const elHoras = document.getElementById("horas");
+    const elMinutos = document.getElementById("minutos");
+    const elReloj = document.getElementById("reloj");
+    const elMensajeFinal = document.getElementById("mensaje-final");
+
+    function formatear(numero) {
+      return String(numero).padStart(2, "0");
+    }
+
+    function actualizarCuentaAtras() {
+      const ahora = Date.now();
+      const diferencia = fechaObjetivo - ahora;
+
+      if (diferencia <= 0) {
+        elReloj.style.display = "none";
+        elMensajeFinal.style.display = "block";
+        elMensajeFinal.textContent = "Time to meet again the love of my life";
+        clearInterval(temporizador);
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+
+      elDias.textContent = formatear(dias);
+      elHoras.textContent = formatear(horas);
+      elMinutos.textContent = formatear(minutos);
+    }
+
+    actualizarCuentaAtras();
+    const temporizador = setInterval(actualizarCuentaAtras, 1000);
+  </script>
+</body>
+</html>
